@@ -1,0 +1,68 @@
+name: rose
+description: "Rose - a dating app UI built with Flutter and Bloc."
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.12.2
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  cupertino_icons: ^1.0.8
+
+  # State management (Bloc / Clean Architecture)
+  flutter_bloc: ^8.1.6
+  equatable: ^2.0.5
+
+  # Networking
+  dio: ^5.4.0
+
+  # Dependency injection
+  get_it: ^7.6.7
+
+  # Images / loading
+  cached_network_image: ^3.3.1
+  shimmer: ^3.0.0
+
+  # Typography + icons
+  google_fonts: ^6.2.1
+  # NOTE: the `lucide_icons` pub package (0.257.0) does not compile against this
+  # Flutter SDK (its LucideIconData extends the now-final IconData). We bundle
+  # the same lucide.ttf font and use a local drop-in shim instead — see
+  # lib/core/icons/lucide_icons.dart. Same `LucideIcons.<name>` API, identical
+  # glyphs, guaranteed to build.
+
+  intl: ^0.19.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+  flutter_launcher_icons: ^0.14.4
+
+# App launcher icon — run: dart run flutter_launcher_icons
+flutter_launcher_icons:
+  image_path: "assets/icon/icon.png"
+  android: true
+  adaptive_icon_background: "#E7597A"
+  adaptive_icon_foreground: "assets/icon/icon_fg.png"
+  min_sdk_android: 21
+  ios: true
+  remove_alpha_ios: true
+  web:
+    generate: true
+    image_path: "assets/icon/icon.png"
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    - assets/images/
+    - assets/images/hd/
+
+  fonts:
+    - family: Lucide
+      fonts:
+        - asset: assets/fonts/lucide.ttf
